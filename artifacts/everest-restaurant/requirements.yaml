@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For smooth scroll animations, marquee effects, and page transitions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to resolve conflicting Tailwind classes"
+  "react-hook-form": "For the contact/reservation form"
+  "@hookform/resolvers": "For form validation with Zod"
+  "zod": "For strict schema validation on the contact form"
+
+notes:
+  - All visual assets are implemented as inline SVGs in code as requested, to perfectly match the brand palette.
+  - No external AI images generated to ensure the strict 'no stock photos' editorial requirement.
+  - The menu is statically typed and served from a local mock hook to ensure Immediate rendering of the specific menu items provided.
+  - Forms use WhatsApp redirects as requested.

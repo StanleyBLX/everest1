@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Everest_ Restaurant"
+version = "1.0.0"
+id = "artifacts/everest-restaurant"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24892
+
+[services.development]
+run = "pnpm --filter @workspace/everest-restaurant run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/everest-restaurant", "run", "build" ]
+publicDir = "artifacts/everest-restaurant/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24892"
+BASE_PATH = "/"

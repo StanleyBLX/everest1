@@ -1,0 +1,443 @@
+Reference: colectivo.com design language
+
+Project Brief
+Build a complete multi-page website for Everest_ — an Indian restaurant in Iquique, Chile rated 4.5 stars / 290 Google reviews. Dine-in, takeaway, and no-contact delivery.
+The design language is inspired by colectivo.com: bold custom typography, hand-drawn/illustrated SVG graphics, warm earthy tones, editorial card layouts, personality-driven copy, illustrated product highlights, and a playful-yet-sophisticated character. Not a generic restaurant template.
+
+Brand Identity
+Name:        Everest_
+Underscore is part of the brand name — always written "Everest_"
+Type:        Indian Restaurant (comida hindú auténtica)
+Location:    Baquedano 732, Iquique, Tarapacá, Chile
+Phone:       +56 9 5993 7980
+WhatsApp:    wa.me (link)
+Menu URL:    menu.fu.do
+Hours:       Open · Closes 10pm (verify full schedule)
+Rating:      ⭐ 4.5 · 290 reviews
+Options:     Dine-in · Takeaway · No-contact delivery
+Languages:   ES (Chilean) primary + EN secondary
+Brand Personality:
+Bold. Warm. Unapologetically spicy. The only authentic Indian kitchen in the Atacama north. Like Colectivo brings craft coffee culture to the midwest — Everest_ brings Himalayan and South Asian flavour culture to northern Chile. Confident, welcoming, a little adventurous.
+Tagline options (pick one or create similar):
+
+"El sabor que buscabas en el norte."
+"Auténtico. Picante. Inolvidable."
+"From the Himalayas to the Atacama."
+
+
+Design System
+Color Palette — warm spice tones
+css:root {
+  /* Inspired by turmeric, saffron, chai, tandoor */
+  --c-bg:        #FBF7F0;     /* warm off-white, like aged paper */
+  --c-cream:     #F5EDD8;
+  --c-saffron:   #E8961E;     /* primary accent — turmeric/saffron */
+  --c-saffron2:  #F4B942;     /* lighter gold */
+  --c-chili:     #C0392B;     /* secondary accent — red chili */
+  --c-midnight:  #1A1410;     /* near-black, warm */
+  --c-charcoal:  #2D2420;     /* dark brown */
+  --c-dust:      rgba(26,20,16,0.42);
+  --c-border:    rgba(232,150,30,0.2);
+  --c-border2:   rgba(26,20,16,0.1);
+
+  /* Illustrated accent colors (for SVG graphics) */
+  --c-turmeric:  #D4A017;
+  --c-cardamom:  #6B7F45;
+  --c-rose-water:#C48B9F;
+  --c-indigo:    #3D3580;
+}
+```
+
+### Typography — inspired by Colectivo's bold editorial style
+
+- **Display / Hero:** `Bebas Neue` or `Anton` — ALL CAPS, wide tracking, massive sizes. The "Colectivo strong coffee" energy.
+- **Subheadings:** `Playfair Display` — italic, weight 400. Contrast with display.
+- **Body:** `DM Serif Text` or `Lora` — readable, warm, slightly editorial.
+- **Labels / Tags / Nav:** `DM Sans` — weight 300–400, small caps, generous tracking.
+
+**Typography scale:**
+```
+Hero H1:     clamp(72px, 10vw, 140px) — Bebas Neue
+Section H2:  clamp(42px, 5vw, 72px)  — Bebas Neue or Playfair italic
+Card H3:     28–36px                 — Playfair Display italic
+Body:        15–17px                 — DM Serif, line-height 1.8
+Labels:      10–11px, 0.18em tracking, uppercase — DM Sans
+```
+
+### Illustration Style (CRITICAL — Colectivo's signature)
+
+Generate inline SVG illustrations for key moments. Style: **bold line art, filled with flat color, slightly imperfect/hand-drawn feel**. Use throughout:
+
+1. **Hero background pattern** — subtle tiled pattern of spices (chili, star anise, cardamom pods) in `--c-saffron` at 6% opacity
+2. **Section dividers** — hand-drawn wavy lines in saffron
+3. **Dish highlight cards** — each featured dish gets a custom SVG illustration (like Colectivo's coffee bag illustrations):
+   - Butter Chicken: illustrated bowl with steam wisps
+   - Garlic Naan: illustrated flatbread with sesame dots
+   - Biryani: illustrated pot with rice spilling
+   - Tikka Masala: illustrated skewers
+   - Mango Lassi: illustrated glass with mango slice
+4. **"Spice level" indicator** — illustrated chili peppers (1–3) instead of stars
+5. **Hero accent** — large decorative mountain silhouette (Himalayan) in saffron, behind the headline
+6. **"Open now" badge** — illustrated flame/tandoor icon
+
+---
+
+## Pages
+
+### `/` — Home
+
+**1. ANNOUNCEMENT BAR** (top, dark background `--c-midnight`)
+Scrolling text: `Delivery disponible · WhatsApp +56 9 5993 7980 · Baquedano 732, Iquique · Abierto hasta las 22:00 · Dine-in · Takeaway ·` (repeating marquee)
+
+**2. HERO SECTION**
+Full-viewport. Background: `--c-cream` with spice tile pattern overlay.
+
+Layout (asymmetric, Colectivo-style):
+```
+[Left 55%]
+  ↑ eyebrow label: "Indian Restaurant · Iquique, Chile"
+  ↑ H1 (Bebas Neue, huge): "AUTÉNTICO.
+                             PICANTE.
+                             EVEREST_"
+  ↑ Lead: "La cocina de la India en el corazón del norte de Chile.
+            Curry, naan, biryani y mucho más."
+  ↑ Two CTAs: [Ver Menú →] [Reservar Mesa]
+
+[Right 45%]
+  → Large illustrated mountain SVG in saffron (Himalaya silhouette)
+  → Overlapping hero food photo (real photography)
+  → Floating badge: "4.5 ★ · 290 reseñas" (illustrated style, like Colectivo's circular badges)
+```
+
+**3. MARQUEE STRIP** — saffron background, dark text
+Items with illustrated chili separators:
+`Butter Chicken 🌶 · Garlic Naan · Biryani · Chicken Tikka · Dal Makhani · Mango Lassi · Vegan Options · Halal · Spicy & Proud ·`
+
+**4. FEATURED DISHES** (Colectivo "featured farm" style — editorial cards)
+
+Section title (Bebas Neue): `NUESTROS FAVORITOS`
+
+3 editorial cards in a row, each with:
+- Large SVG illustration of the dish (not photo — illustrated like Colectivo product cards)
+- Dish name (Playfair italic, 32px)
+- Pull quote from a real review
+- Flavor tags (like Colectivo's "Earthy · Full Bodied · Spiced"):
+  - Butter Chicken: `Cremoso · Especiado · Reconfortante`
+  - Garlic Naan: `Crujiente · Mantequilla · Ajo`
+  - Biryani: `Aromático · Abundante · Auténtico`
+- Spice level: illustrated chili icons (🌶🌶🌶 style but as SVG)
+- [Ver en el Menú →] link
+
+**5. STORY SECTION** (Colectivo "our story" style)
+
+2-col layout:
+- Left: large food/atmosphere photography, overlapping elements
+- Right: eyebrow, bold headline, story text:
+```
+"Vishnu and the team have been bringing the flavours of India
+to Iquique since [year]. In a city where finding spice means
+adding ají to your empanada, Everest_ is the exception —
+a kitchen that doesn't compromise on authenticity,
+on heat, or on hospitality."
+```
+
+- Pull stat: `290 reseñas · 4.5 estrellas`
+- CTA: [Conocernos →]
+
+**6. MENU HIGHLIGHTS GRID** (Colectivo product grid style)
+
+Section: `LO QUE PEDIMOS DE NUEVO Y DE NUEVO`
+
+4-col grid of dish cards:
+```
+[Dish illustration SVG]
+[Category label — e.g. "Curry"]
+[Name — Playfair italic]
+[Price]
+[Spice level SVG]
+```
+
+Dishes: Chicken Tikka Masala, Dal Makhani, Palak Paneer, Lamb Rogan Josh, Vegetable Biryani, Chapati, Raita, Kheer
+
+**7. REVIEWS SECTION**
+
+Section title: `LO QUE DICE LA GENTE`
+
+3 featured reviews (real, from Google):
+
+- **Jenny Loweth** (Local Guide): *"Great dinner at Everest in Iquique! The food was fresh and delicious, and we really appreciated being able to eat some spicy food, which can be hard to come by in Chile."*
+- **Simon Ha** (Local Guide): *"Very satisfying meal. Chicken tikka, garlic naan and rice 👌 The man who served me (Vishnu) was friendly."*
+- **Customer update**: *"Cada vez que voy a comer nunca dejan de sorprender sus sabores! ✨ 100% recomendable si buscas probar comida hindú con las 3B!"*
+
+Card style: dark background `--c-charcoal`, large decorative quote mark in saffron, italic text, author + star row.
+
+**8. OPTIONS STRIP**
+
+3 large cards (full-width grid):
+- 🍽 Dine-in — Cenar en el restaurante
+- 📦 Takeaway — Para llevar
+- 🛵 Delivery — Delivery sin contacto
+
+Each card: illustrated icon, bold title, short text, CTA button.
+
+**9. LOCATION / VISIT**
+
+Split: left = embedded or illustrated map placeholder showing Baquedano 732 Iquique, right = info grid:
+- Address, Phone, WhatsApp button, Hours, Rating badge
+
+---
+
+### `/menu` — Menú
+
+**Hero:** Full-bleed atmospheric food photo + title `EL MENÚ` in Bebas Neue, massive.
+
+**Category navigation** (sticky, like Colectivo's tab bar):
+`Entrantes · Curries · Arroz & Pan · Vegetariano · Bebidas · Postres`
+
+**Menu items layout:**
+
+Each item:
+```
+[Small illustrated icon, unique per category]  [Name — Playfair italic 22px]
+                                               [Description — 13px, muted]
+                                               [Spice SVG] [Vegan/Halal badge if applicable]
+                                                                        [Price — Bebas Neue 24px]
+```
+
+Hover state: saffron left border appears + background warms slightly.
+
+**ENTRANTES:**
+- Samosa (2 pcs) — Masa crujiente rellena de papa y guisantes especiados · 🌶 · $3.500
+- Pakora de Verduras — Buñuelos de verduras en rebozado de especias · 🌶🌶 · $4.200
+- Sopa de Lentejas — Dal de lentejas con cúrcuma y jengibre · 🌶 · $3.800
+
+**CURRIES:**
+- Butter Chicken — Pollo en salsa de tomate cremosa con especias suaves · 🌶 · $8.900
+- Chicken Tikka Masala — Pollo marinado en yogur con masala aromático · 🌶🌶 · $9.200
+- Chicken Karhai — Estilo wok, tomates y chili fresco · 🌶🌶🌶 · $9.500
+- Dal Makhani — Lentejas negras cremosas cocinadas lentamente · 🌶 · $7.500
+- Palak Paneer (V) — Queso fresco en salsa de espinacas · 🌶 · $8.200
+- Lamb Rogan Josh — Cordero en salsa especiada de Cachemira · 🌶🌶🌶 · $10.900
+
+**ARROZ & PAN:**
+- Vegetable Biryani — Arroz basmati con verduras y azafrán · 🌶 · $8.500
+- Naan (plain) · $1.800
+- Garlic Naan — Naan con mantequilla de ajo y cilantro · $2.400
+- Chapati — Pan integral fino · $1.500
+- Rice Basmati · $2.200
+
+**VEGETARIANO:**
+- Chana Masala (V) — Garbanzos en salsa de tomate especiada · 🌶🌶 · $7.900
+- Aloo Gobi (V) — Papas y coliflor al curry · 🌶 · $7.500
+- Raita (V) — Yogur con pepino y menta · $2.000
+
+**BEBIDAS:**
+- Mango Lassi — Yogur batido con mango · $3.500
+- Chai Masala — Té especiado con leche · $2.800
+- Rose Lassi — Yogur con agua de rosas · $3.200
+- Water · Soft Drinks
+
+**POSTRES:**
+- Gulab Jamun — Bolitas de leche en almíbar de rosas · $3.500
+- Kheer — Arroz con leche especiado · $3.200
+- Mango Kulfi — Helado artesanal de mango · $3.800
+
+**Special call-out box** (illustrated, Colectivo-style):
+```
+╔══════════════════════════════════╗
+║  🌿 OPCIONES VEGANAS             ║
+║  Muchos de nuestros platos son   ║
+║  veganos o adaptables.           ║
+║  Pregunta a tu mesero.           ║
+╚══════════════════════════════════╝
+```
+
+---
+
+### `/about` — Nosotros / Our Story
+
+**Hero:** Full-bleed atmospheric restaurant photo + massive `EVEREST_` in Bebas Neue.
+
+**Story section** (Colectivo "Our Story" editorial style):
+- Large decorative initial letter (drop cap) starting the story
+- Photo of restaurant / team / food
+- Story text: how Everest_ became Iquique's authentic Indian kitchen, who is Vishnu, the hospitality philosophy
+- Pull quote in large italic Playfair: *"En Iquique, encontrar picante real era casi imposible. Nosotros lo cambiamos."*
+
+**Values grid** — 3 illustrated cards:
+1. **Autenticidad** — Real recipes, not adapted for Chilean mild palates unless requested
+2. **Hospitalidad** — Vishnu and the team make every guest feel welcome
+3. **Especias de verdad** — Spice sourced directly, no substitutions
+
+**Photo gallery** — masonry grid of real restaurant photos
+
+---
+
+### `/contact` — Contacto
+
+**Left column** (dark, `--c-midnight`):
+- Large illustrated map pin SVG
+- Address: Baquedano 732, Iquique, Tarapacá
+- Phone: +56 9 5993 7980
+- WhatsApp button (prominent — this is how Chilean customers book)
+- Online menu: menu.fu.do
+- Hours table:
+  - Full week, closes 10pm daily
+  - Indicate lunch vs dinner service if applicable
+
+**Right column** (cream):
+- Reservation / inquiry form
+- Fields: Name, Phone/WhatsApp, Date, Party size, Message
+- Submit → WhatsApp redirect
+- Note: *"Respondemos por WhatsApp en menos de 1 hora"*
+
+---
+
+## Navigation
+```
+[EVEREST_]  [Menú] [Nosotros] [Contacto]  [ES|EN]  [Reservar →]
+
+Fixed. Transparent over hero, dark on scroll.
+Logo: EVEREST_ in Bebas Neue, underscore always present, saffron color.
+"Reservar" button: chili red --c-chili, white text, sharp corners.
+Mobile: hamburger → fullscreen dark overlay, links in massive Bebas Neue.
+
+
+Animation System
+typescript// Global easing (Colectivo feels snappy but smooth)
+const ease = [0.25, 0.46, 0.45, 0.94]; // ease-out-cubic
+
+export const fadeUp = {
+  hidden:  { opacity: 0, y: 48 },
+  visible: { opacity: 1, y: 0,
+    transition: { duration: 0.7, ease } }
+};
+
+export const stagger = {
+  visible: { transition: { staggerChildren: 0.08 } }
+};
+
+// Card hover — saffron left border slides in
+export const cardHover = {
+  initial: { borderLeftColor: 'transparent', x: 0 },
+  hover:   { borderLeftColor: 'var(--c-saffron)', x: 4,
+    transition: { duration: 0.3 } }
+};
+```
+
+Additional:
+- **Marquee**: infinite horizontal scroll, pause on hover (exact Colectivo pattern)
+- **Dish illustration hover**: SVG elements animate slightly (steam wisps float up, spice flecks scatter)
+- **Spice level indicator**: chili peppers fill in sequentially on page load
+- **Number counter**: 290 reviews counts up on scroll
+- **Section headers** (Bebas Neue): letter-by-letter reveal, stagger 0.03s per character
+- **Image parallax**: food photos shift at 0.3× scroll speed
+
+---
+
+## SVG Illustrations Required
+
+Create these as inline SVG components:
+
+1. **`<MountainHero />`** — Himalayan mountain range silhouette, 600×300px, saffron fill, decorative
+2. **`<SpiceTile />`** — Repeating pattern tile: star anise, chili, cardamom — use as CSS `background-image`
+3. **`<DishBowl />`** — Generic curry bowl illustration for cards, customizable fill color
+4. **`<NaanBread />`** — Oval flatbread with sesame marks and butter drips
+5. **`<BiryaniPot />`** — Pot with rice spilling over and steam wisps
+6. **`<MangoGlass />`** — Tall glass with mango slice and straw
+7. **`<ChiliMeter level={1|2|3} />`** — 1–3 chili pepper SVGs, filled = hot, outline = mild
+8. **`<WavyDivider />`** — Hand-drawn wavy line separator in saffron, full-width
+9. **`<TandoorBadge />`** — Circular "Open now" badge with flame illustration
+10. **`<QuoteMark />`** — Large decorative quote mark SVG in saffron for review cards
+
+---
+
+## Bilingual Content (ES Chilean / EN)
+
+Use `next-intl`. Language toggle in nav (ES | EN).
+
+Key Chilean Spanish localizations:
+- Use "picante" not "spicy"
+- "Para llevar" not "para retirar"
+- "Mesero" not "mozo"
+- Prices in CLP: `$8.900` format (period as thousands separator)
+- WhatsApp is the primary contact method in Chile — emphasize it
+
+---
+
+## Technical Stack
+```
+Framework:  Next.js 14 (App Router)
+Styling:    Tailwind CSS + CSS custom properties
+Animation:  Framer Motion
+SVG:        Inline React components (hand-crafted, not stock)
+i18n:       next-intl (ES + EN)
+Images:     next/image, Unsplash for food photography
+Deploy:     Vercel-ready
+```
+
+**Folder structure:**
+```
+everest-iquique/
+├── app/[locale]/
+│   ├── page.tsx          ← Home
+│   ├── menu/page.tsx
+│   ├── about/page.tsx
+│   └── contact/page.tsx
+├── components/
+│   ├── illustrations/    ← All SVG components
+│   │   ├── MountainHero.tsx
+│   │   ├── SpiceTile.tsx
+│   │   ├── ChiliMeter.tsx
+│   │   ├── WavyDivider.tsx
+│   │   └── ...
+│   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── Marquee.tsx
+│   │   ├── FeaturedDishes.tsx
+│   │   ├── Reviews.tsx
+│   │   └── ...
+│   └── layout/
+│       ├── Navbar.tsx
+│       └── Footer.tsx
+├── lib/animations.ts
+├── messages/es.json
+└── messages/en.json
+```
+
+---
+
+## Footer
+
+Dark `--c-midnight`. 4 columns:
+1. `EVEREST_` logo (Bebas Neue, saffron) + tagline + spice pattern mini-illustration
+2. Pages: Home, Menú, Nosotros, Contacto
+3. Menu categories: Curries, Vegetariano, Bebidas, Delivery
+4. Contact: address, WhatsApp button, hours
+
+Bottom bar: `© 2025 Everest_ · Iquique, Chile · Baquedano 732` + social links (Instagram, Google Maps, WhatsApp)
+
+---
+
+## Unsplash Photo References
+```
+Hero:              photo-1585937421612-70a008356fbe  (Indian curry)
+Butter Chicken:    photo-1603894584373-5ac82b2ae398
+Naan bread:        photo-1601050690597-df0568f70950
+Biryani:           photo-1596797038530-2c107229654b
+Restaurant vibe:   photo-1517248135467-4c7edcad34c4  (warm interior)
+Tikka:             photo-1565557623262-b51c2513a641
+Spices:            photo-1596040033229-a9821ebd058d
+Lassi:             photo-1571167530149-c1105da4c2cb
+Team/kitchen:      photo-1556909114-f6e7ad7d3136
+All: object-fit: cover, lazy loaded, transition: transform 1.2s ease with scale(1.05) on hover.
+
+Lighthouse Targets
+
+Performance: 92+
+SEO: 100 (schema markup for Restaurant, Menu, LocalBusiness)
+Accessibility: 90+
+Add application/ld+json schema with full restaurant data
+
+
+Core reference: colectivo.com — borrow the illustrated editorial personality, bold typography, product card structure, marquee strips, and the feeling that this place has real character. Not a template — a brand.

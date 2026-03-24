@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Text:ital@0;1&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-body: 'DM Serif Text', serif;
+  --font-sans: 'DM Sans', sans-serif;
+
+  /* Core Brand Colors */
+  --color-brand-bg: hsl(40 41% 96%);      /* #FBF7F0 - warm off-white */
+  --color-brand-cream: hsl(43 56% 90%);   /* #F5EDD8 */
+  --color-brand-saffron: hsl(36 83% 51%); /* #E8961E */
+  --color-brand-saffron-light: hsl(40 89% 61%); /* #F4B942 */
+  --color-brand-chili: hsl(6 63% 46%);    /* #C0392B */
+  --color-brand-midnight: hsl(24 23% 8%); /* #1A1410 */
+  --color-brand-charcoal: hsl(18 17% 15%);/* #2D2420 */
+
+  /* Map to standard variables for structural elements */
+  --color-background: var(--color-brand-bg);
+  --color-foreground: var(--color-brand-midnight);
+  --color-primary: var(--color-brand-saffron);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: var(--color-brand-cream);
+  --color-secondary-foreground: var(--color-brand-midnight);
+  --color-accent: var(--color-brand-chili);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-muted: var(--color-brand-charcoal);
+  --color-muted-foreground: hsl(40 41% 96%); /* Light text for dark backgrounds */
+  --color-border: var(--color-brand-midnight);
+  --color-ring: var(--color-brand-saffron);
+}
+
+:root {
+  --background: 40 41% 96%;
+  --foreground: 24 23% 8%;
+  --primary: 36 83% 51%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 43 56% 90%;
+  --secondary-foreground: 24 23% 8%;
+  --accent: 6 63% 46%;
+  --accent-foreground: 0 0% 100%;
+  --muted: 18 17% 15%;
+  --muted-foreground: 40 41% 96%;
+  --border: 24 23% 8%;
+  --ring: 36 83% 51%;
+  --radius: 0px; /* Sharp corners for editorial feel */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply font-body antialiased bg-background text-foreground selection:bg-brand-saffron selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-normal;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-charcoal;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Editorial hard shadow */
+  .shadow-editorial {
+    box-shadow: 4px 4px 0px hsl(var(--foreground));
+  }
+  .shadow-editorial-lg {
+    box-shadow: 8px 8px 0px hsl(var(--foreground));
+  }
+  .hover-shadow-editorial:hover {
+    box-shadow: 6px 6px 0px hsl(var(--foreground));
+    transform: translate(-2px, -2px);
+  }
+  
+  /* Spice background pattern */
+  .bg-spice-pattern {
+    background-image: radial-gradient(hsl(var(--primary) / 0.15) 2px, transparent 2px), radial-gradient(hsl(var(--accent) / 0.1) 2px, transparent 2px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+  }
+}
